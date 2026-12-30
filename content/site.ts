@@ -106,7 +106,7 @@ export const siteContent: Record<Locale, SiteCopy> = {
           ghostTitle: "Schedule",
           statement: "棱镜定格，\n重新定义每一次相遇。",
           description:
-            "每周轮换三大主题活动——相聚一镜、同镜搭子、教练我要学摄影。",
+            "每周轮换三大主题活动——双人挑战、主题赛摄影展与颁奖、匿名摄影交流会。往期教学活动仍保留在项目档案中。",
         },
       },
       contests: {
@@ -210,7 +210,7 @@ export const siteContent: Record<Locale, SiteCopy> = {
           ghostTitle: "Schedule",
           statement: "PrismShot,\nredefining every encounter.",
           description:
-            "Three signature events rotate weekly—Together in One Frame, Frame Partners, and Coach, Teach Me Photography.",
+            "Three signature events rotate weekly—Two-person Challenge, Theme Exhibition and Awards with a Group Photo, and Anonymous Photo Exchange. Past workshops remain in the program archive.",
         },
       },
       contests: {

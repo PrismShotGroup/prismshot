@@ -213,6 +213,29 @@ export const activities: readonly ActivityContent[] = [
             },
         ],
     },
+    {
+        id: "photo-coaching-archive",
+        name: { zh: "教练，我要学摄影（往期活动）", en: "Coach, Teach Me Photography (Past Activity)" },
+        summary: {
+            zh: "往期摄影教学活动，记录从插件入门到现场实操的学习过程。",
+            en: "A past photography workshop documenting the journey from camera tools to field practice.",
+        },
+        description: {
+            zh: "这是 PrismShot 过往举办的摄影教学活动。活动前半段通过茶话会介绍摄影插件的基础功能与使用方法，后半段带领参与者进行现场实战练习。该活动现已归档，当前周常安排已更新为匿名摄影交流会。",
+            en: "This is a past PrismShot photography workshop. The first half introduced the camera plugin through a relaxed talk, followed by hands-on practice. It is now archived, while the current weekly schedule has moved to Anonymous Photo Exchange.",
+        },
+        meta: [
+            { zh: "状态 · 往期活动", en: "Status · Past activity" },
+            { zh: "形式 · 茶话会 + 实战教学", en: "Format · Talk and guided practice" },
+            { zh: "内容 · 插件教学与实战", en: "Topics · Plugin instruction and hands-on practice" },
+        ],
+        photos: [
+            { id: "event-class-01", asset: photoAssets.photoCoaching01, date: "2026-08-14" },
+            { id: "event-class-02", asset: photoAssets.photoCoaching02, date: "2026-08-14" },
+            { id: "event-class-03", asset: photoAssets.photoCoaching03, author: "SenSundy白", date: "2026-07-03" },
+            { id: "event-class-04", asset: photoAssets.photoCoaching04, author: "~KY39~", date: "2026-05-22" },
+        ],
+    },
 ];
 
 export const eventPageCopy: Record<
