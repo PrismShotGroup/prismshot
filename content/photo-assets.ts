@@ -97,6 +97,22 @@ export const photoAssets = {
         key: "issue13",
         source: "contests/issue13.jpeg",
     },
+    issue14: {
+        key: "issue14",
+        source: "contests/issue14.jpg",
+    },
+    issue15: {
+        key: "issue15",
+        source: "contests/issue15.png",
+    },
+    issue16: {
+        key: "issue16",
+        source: "contests/issue16.jpg",
+    },
+    issue17: {
+        key: "issue17",
+        source: "contests/issue17.jpg",
+    },
     gallery1: {
         key: "2025-12-13-0",
         source: "gallery/2025-12-13-0.jpeg",

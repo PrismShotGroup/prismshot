@@ -127,10 +127,10 @@ export const siteContent: Record<Locale, SiteCopy> = {
       anniversary: {
         navLabel: "一周年摄影赛",
         headerMeta: "One year / Award winners",
-        metaTitle: "一周年摄影赛｜PrismShot 棱镜定格",
-        metaDescription: "PrismShot 棱镜定格一周年摄影赛获奖作品展。",
+        metaTitle: "2026 一周年摄影赛｜PrismShot 棱镜定格",
+        metaDescription: "PrismShot 棱镜定格 2026 一周年摄影赛获奖作品展。",
         hero: {
-          eyebrow: "Anniversary · 一周年",
+          eyebrow: "2026 · Anniversary · 一周年",
           title: "One",
           ghostTitle: "Year",
           statement: "一周年摄影赛",
@@ -231,10 +231,10 @@ export const siteContent: Record<Locale, SiteCopy> = {
       anniversary: {
         navLabel: "Anniversary",
         headerMeta: "One year / Award winners",
-        metaTitle: "Anniversary Photo Contest | PrismShot",
-        metaDescription: "Explore the PrismShot first anniversary award-winning photographs.",
+        metaTitle: "2026 Anniversary Photo Contest | PrismShot",
+        metaDescription: "Explore the PrismShot 2026 first anniversary award-winning photographs.",
         hero: {
-          eyebrow: "Anniversary · PrismShot",
+          eyebrow: "2026 · Anniversary · PrismShot",
           title: "One",
           ghostTitle: "Year",
           statement: "Anniversary Photo Contest",

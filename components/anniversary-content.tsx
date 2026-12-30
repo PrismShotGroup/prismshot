@@ -67,7 +67,7 @@ export function AnniversaryContent({ locale }: AnniversaryContentProps) {
           <div className={styles.intro}>
             <p className={styles.eyebrow}>{hero.eyebrow}</p>
             <div className={styles.wordmark} data-anniversary-wordmark="one-year" aria-hidden="true"><span>{hero.title}</span><span>{hero.ghostTitle}</span></div>
-            <p className={styles.dateLine}>PRISMSHOT / FIRST ANNIVERSARY</p>
+            <p className={styles.dateLine}>2026 / PRISMSHOT / FIRST ANNIVERSARY</p>
           </div>
           <div className={styles.prismStage} data-anniversary-prism="one" aria-hidden="true">
             <span className={`${styles.orbit} ${styles.orbitOuter}`} /><span className={`${styles.orbit} ${styles.orbitInner}`} />

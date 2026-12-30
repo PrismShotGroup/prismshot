@@ -29,22 +29,50 @@ export interface ContestChampion {
 }
 
 export const currentContest: ContestRound = {
-    issue: "14",
-    theme: { zh: "风", en: "Wind" },
-    subtitle: { zh: "无形之物", en: "The Formless" },
+    issue: "17",
+    theme: { zh: "新生", en: "Reborn" },
+    subtitle: { zh: "从定格到重启", en: "A new beginning" },
     summary: {
-        zh: "看不见，不代表不存在。风没有轮廓，却能改变光影；没有颜色，却能改变一整个画面。本期主题 「风」，我们邀请你寻找一种属于自己的表达——如果风无法被看见，你会如何把它拍下来？",
-        en: "Invisibility does not mean absence. Wind has no outline, yet it can reshape light and shadow; it has no colour, yet it can transform an entire frame. For this round's theme, “Wind,” we invite you to find an expression of your own—if wind cannot be seen, how would you photograph it?",
+        zh: "第 17 期主题赛「新生 / reborn」已经完成。获奖者：Polaris_Wolf。感谢每一位参与者用镜头记录重新出发的瞬间。",
+        en: "Issue 17, “Reborn,” has concluded. Winner: Polaris_Wolf. Thank you to everyone who captured a new beginning through their lens.",
     },
-    visual: photoAssets.issue13,
+    visual: photoAssets.issue17,
     submissionStart: "2026-08-29T00:00:00+08:00",
     voteStart: "2026-09-11T00:00:00+08:00",
     voteEnd: "2026-09-16T00:00:00+08:00",
-    submissionDisplay: "08.29 — 09.11",
-    statusOverride: null,
+    submissionDisplay: "2026 / ARCHIVE",
+    statusOverride: "ended",
 };
 
 export const contestChampions: readonly ContestChampion[] = [
+    {
+        id: "issue-17",
+        issue: "17",
+        theme: { zh: "新生", en: "Reborn" },
+        author: "Polaris_Wolf",
+        image: photoAssets.issue17,
+    },
+    {
+        id: "issue-16",
+        issue: "16",
+        theme: { zh: "结局", en: "The End" },
+        author: "koikoi",
+        image: photoAssets.issue16,
+    },
+    {
+        id: "issue-15",
+        issue: "15",
+        theme: { zh: "上班", en: "Going to Work" },
+        author: "Yukino Stuki",
+        image: photoAssets.issue15,
+    },
+    {
+        id: "issue-14",
+        issue: "14",
+        theme: { zh: "风", en: "Wind" },
+        author: "Polaris_Wolf",
+        image: photoAssets.issue14,
+    },
     {
         id: "issue-13",
         issue: "13",
@@ -166,7 +194,7 @@ export const contestPageCopy: Record<
     zh: {
         currentSection: {
             number: "01 / Current",
-            title: "正在进行的",
+            title: "最新一届",
             accent: "摄影主题赛",
             note: "",
         },
@@ -223,8 +251,8 @@ export const contestPageCopy: Record<
     en: {
         currentSection: {
             number: "01 / Current",
-            title: "An ongoing ",
-            accent: "photography contest",
+            title: "The latest ",
+            accent: "photography round",
             note: "",
         },
         rulesSection: {
@@ -295,3 +323,4 @@ export function getContestStatus(
     if (timestamp < new Date(contest.voteEnd).getTime()) return "voting";
     return "ended";
 }
+
