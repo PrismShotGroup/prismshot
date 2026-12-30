@@ -17,6 +17,10 @@ export const photoAssets = {
         key: "photo-coaching-04",
         source: "events/photo-coaching-04.png",
     },
+    anonymousPhotoExchange: {
+        key: "anonymous-photo-exchange",
+        source: "events/anonymous-photo-exchange.png",
+    },
     framePartners01: {
         key: "frame-partners-01",
         source: "events/frame-partners-01.png",

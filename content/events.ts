@@ -29,63 +29,54 @@ export interface ActivityContent {
     photos: PhotoContent[];
 }
 
-export const configuredEventMonths: readonly CalendarMonth[] = [
-    { year: 2026, month: 9 },
-];
+export const configuredEventMonths: readonly CalendarMonth[] = Array.from(
+    { length: 12 },
+    (_, index) => ({ year: 2027, month: index + 1 }),
+);
 
-export const calendarEvents: readonly CalendarEvent[] = [
+const weeklyRotation = [
     {
-        id: "class-2026-09-04",
-        date: "2026-09-04",
-        kind: "class",
-        typeLabel: { zh: "摄影教学", en: "Workshop" },
-        title: { zh: "教练，我要学摄影", en: "Coach, Teach Me Photography" },
-        time: "21:30",
-        note: {
-            zh: "",
-            en: "",
-        },
-    },
-    {
-        id: "partner-2026-09-11",
-        date: "2026-09-11",
-        kind: "partner",
+        kind: "partner" as const,
         typeLabel: { zh: "双人组队挑战", en: "Two-person team challenge" },
-        title: { zh: "同镜搭子", en: "Frame Partners" },
-        time: "21:30",
-        note: {
-            zh: "",
-            en: "",
-        },
+        title: { zh: "双人挑战", en: "Two-person Challenge" },
     },
     {
-        id: "gather-2026-09-18",
-        date: "2026-09-18",
-        kind: "gather",
-        typeLabel: { zh: "集体合拍", en: "Group shoot" },
-        title: {
-            zh: "主题赛摄影展 + 相聚一镜",
-            en: "Theme Contest Exhibition + Together in One Frame",
-        },
-        time: "21:30",
-        note: {
-            zh: "",
-            en: "",
-        },
+        kind: "gather" as const,
+        typeLabel: { zh: "主题赛摄影展 + 颁奖 + 相聚一镜合照", en: "Theme exhibition + awards + group photo" },
+        title: { zh: "主题赛摄影展 + 颁奖 + 相聚一镜合照", en: "Theme Exhibition + Awards + Group Photo" },
     },
     {
-        id: "class-2026-09-25",
-        date: "2026-09-25",
-        kind: "class",
-        typeLabel: { zh: "摄影教学", en: "Workshop" },
-        title: { zh: "教练，我要学摄影", en: "Coach, Teach Me Photography" },
-        time: "21:30",
-        note: {
-            zh: "",
-            en: "",
-        },
+        kind: "class" as const,
+        typeLabel: { zh: "匿名摄影交流会", en: "Anonymous Photo Exchange" },
+        title: { zh: "匿名摄影交流会", en: "Anonymous Photo Exchange" },
     },
-];
+] as const;
+
+function buildCalendarEvents(): readonly CalendarEvent[] {
+    const events: CalendarEvent[] = [];
+    const firstFriday = new Date(Date.UTC(2027, 0, 1));
+    for (let day = new Date(firstFriday); day.getUTCFullYear() === 2027; day.setUTCDate(day.getUTCDate() + 7)) {
+        const date = day.toISOString().slice(0, 10);
+        const rotation = weeklyRotation[Math.floor((day.getTime() - firstFriday.getTime()) / (7 * 24 * 60 * 60 * 1000)) % weeklyRotation.length];
+        const cancelled = date === "2027-01-01";
+        events.push({
+            id: `${rotation.kind}-${date}`,
+            date,
+            kind: rotation.kind,
+            typeLabel: rotation.typeLabel,
+            title: cancelled
+                ? { zh: "双人挑战（临时取消）", en: "Two-person Challenge (Cancelled)" }
+                : rotation.title,
+            time: "21:30",
+            note: cancelled
+                ? { zh: "本场活动临时取消，后续活动按三项轮换安排。", en: "Cancelled at short notice. The three-event rotation continues with the next event." }
+                : { zh: "", en: "" },
+        });
+    }
+    return events;
+}
+
+export const calendarEvents: readonly CalendarEvent[] = buildCalendarEvents();
 
 export const activities: readonly ActivityContent[] = [
     {
@@ -194,49 +185,31 @@ export const activities: readonly ActivityContent[] = [
         ],
     },
     {
-        id: "photo-coaching",
-        name: { zh: "教练，我要学摄影", en: "Coach, Teach Me Photography" },
+        id: "anonymous-photo-exchange",
+        name: { zh: "匿名摄影交流会", en: "Anonymous Photo Exchange" },
         summary: {
-            zh: "从摄影插件到现场实操，零基础也能轻松开始虚拟摄影。",
-            en: "From camera tools to field practice, a friendly start for new photographers.",
+            zh: "隐去身份，分享照片，围绕作品展开轻松而真诚的摄影交流。",
+            en: "Share photographs without labels and let the work lead a relaxed, honest exchange.",
         },
         description: {
-            zh: "VRChat 专项摄影教学，聚焦插件功能讲解与实操。活动前半段是茶话会环节，将介绍插件的基础功能与使用方法，活动后半段开启实战教学，带领大家上手练习插件拍摄技巧。",
-            en: "This VRChat photography workshop focuses on camera plugin features and hands-on practice. The first half is a relaxed discussion introducing the plugin's core features and how to use them; the second moves into practical instruction, guiding everyone through its photography tools and techniques.",
+            zh: "匿名摄影交流会不设讲师，也不以教学为中心。参与者可以匿名提交自己的照片和问题，现场围绕构图、光影、视角与表达展开讨论，在不预设身份的情况下彼此启发。",
+            en: "This anonymous photo exchange has no instructor and is not centred on lessons. Participants can submit photographs and questions anonymously, then discuss composition, light, perspective, and expression without pre-assigned roles.",
         },
         meta: [
             {
-                zh: "形式 · 茶话会 + 实战教学",
-                en: "Format · Talk and guided practice",
+                zh: "形式 · 匿名投稿 + 作品交流",
+                en: "Format · Anonymous submissions + photo exchange",
             },
-            { zh: "难度 · 零基础友好", en: "Level · Beginner-friendly" },
             {
-                zh: "内容 · 插件教学与实战",
-                en: "Topics · Plugin instruction and hands-on practice",
+                zh: "氛围 · 不看身份，只看作品",
+                en: "Atmosphere · The work comes first",
             },
         ],
         photos: [
             {
-                id: "event-class-01",
-                asset: photoAssets.photoCoaching01,
+                id: "event-anonymous-01",
+                asset: photoAssets.anonymousPhotoExchange,
                 date: "2026-08-14",
-            },
-            {
-                id: "event-class-02",
-                asset: photoAssets.photoCoaching02,
-                date: "2026-08-14",
-            },
-            {
-                id: "event-class-03",
-                asset: photoAssets.photoCoaching03,
-                author: "SenSundy白",
-                date: "2026-07-03",
-            },
-            {
-                id: "event-class-04",
-                asset: photoAssets.photoCoaching04,
-                author: "~KY39~",
-                date: "2026-05-22",
             },
         ],
     },
@@ -284,7 +257,7 @@ export const eventPageCopy: Record<
         monthPrevious: "上一个有活动的月份",
         monthNext: "下一个有活动的月份",
         weekdays: ["一", "二", "三", "四", "五", "六", "日"],
-        legends: { gather: "相聚一镜", partner: "同镜搭子", class: "摄影教学" },
+        legends: { gather: "摄影展・颁奖・合照", partner: "双人挑战", class: "匿名摄影交流会" },
         photoGroupLabel: "活动照片",
     },
     en: {
@@ -306,9 +279,9 @@ export const eventPageCopy: Record<
         monthNext: "Next month with events",
         weekdays: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
         legends: {
-            gather: "Group shoot",
-            partner: "Frame Partners",
-            class: "Workshop",
+            gather: "Exhibition · Awards · Group photo",
+            partner: "Two-person Challenge",
+            class: "Anonymous Photo Exchange",
         },
         photoGroupLabel: "Event photographs",
     },
