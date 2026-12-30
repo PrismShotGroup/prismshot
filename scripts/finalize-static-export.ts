@@ -74,12 +74,12 @@ if (enabled) {
 
   check(
     zhAnniversary.includes("一周年摄影赛") &&
-      zhAnniversary.includes("敬请期待"),
+      zhAnniversary.includes("获奖作品展"),
     "Chinese anniversary page is missing confirmed copy",
   );
   check(
     enAnniversary.includes("Anniversary Photo Contest") &&
-      enAnniversary.includes("Coming soon"),
+      enAnniversary.includes("Award winners"),
     "English anniversary page is missing confirmed copy",
   );
 }
@@ -87,3 +87,5 @@ if (enabled) {
 console.log(
   `[export] anniversary page ${enabled ? "enabled" : "disabled"}; routes, navigation, and sitemap verified`,
 );
+
+

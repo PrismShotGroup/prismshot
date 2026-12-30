@@ -126,15 +126,15 @@ export const siteContent: Record<Locale, SiteCopy> = {
       },
       anniversary: {
         navLabel: "一周年摄影赛",
-        headerMeta: "One year / Coming soon",
+        headerMeta: "One year / Award winners",
         metaTitle: "一周年摄影赛｜PrismShot 棱镜定格",
-        metaDescription: "PrismShot 棱镜定格一周年摄影赛，敬请期待。",
+        metaDescription: "PrismShot 棱镜定格一周年摄影赛获奖作品展。",
         hero: {
           eyebrow: "Anniversary · 一周年",
           title: "One",
           ghostTitle: "Year",
           statement: "一周年摄影赛",
-          description: "敬请期待",
+          description: "获奖作品展",
         },
       },
       gallery: {
@@ -230,15 +230,15 @@ export const siteContent: Record<Locale, SiteCopy> = {
       },
       anniversary: {
         navLabel: "Anniversary",
-        headerMeta: "One year / Coming soon",
+        headerMeta: "One year / Award winners",
         metaTitle: "Anniversary Photo Contest | PrismShot",
-        metaDescription: "The PrismShot Anniversary Photo Contest is coming soon.",
+        metaDescription: "Explore the PrismShot first anniversary award-winning photographs.",
         hero: {
           eyebrow: "Anniversary · PrismShot",
           title: "One",
           ghostTitle: "Year",
           statement: "Anniversary Photo Contest",
-          description: "Coming soon",
+          description: "Award winners",
         },
       },
       gallery: {
@@ -287,3 +287,5 @@ export const siteContent: Record<Locale, SiteCopy> = {
 export function getSiteContent(locale: Locale): SiteCopy {
   return siteContent[locale];
 }
+
+
